@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Pesantren Riyadlussalam</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #3c5df0 0%, #764ba2 100%);
+      min-height: 100%;
+      width: 100%;
+    }
+    
+    .app-container {
+      width: 100%;
+      min-height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    header { 
+      background: rgba(255, 255, 255, 0.95);
+      color: #2c3e50;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #667eea;
+    }
+    
+    header p {
+      font-size: 1.1em;
+      color: #555;
+    }
+    
+    nav { 
+      background: rgba(44, 62, 80, 0.9);
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    nav a { 
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    
+    nav a:hover {
+      color: #667eea;
+    }
+    
+    .main-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    section { 
+      padding: 30px;
+      background: white;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+    
+    section h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+    }
+    
+    section p, section ul {
+      line-height: 1.8;
+      color: #555;
+    }
+    
+    section ul {
+      margin-left: 20px;
+      margin-top: 15px;
+    }
+    
+    section ul li {
+      margin: 10px 0;
+    }
+    
+    form { 
+      display: flex;
+      flex-direction: column;
+    }
+    
+    label { 
+      margin-top: 15px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+    
+    input, select, textarea { 
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.3s ease;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    button { 
+      margin-top: 25px;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    button:hover:not(:disabled) { 
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .success-message {
+      background: #4caf50;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+    
+    .error-message {
+      background: #f44336;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container">
+   <header>
+    <svg id="logo-svg" width="80" height="80" viewbox="0 0 100 100" style="margin: 0 auto 15px auto; display: block;"><circle cx="50" cy="50" r="45" fill="#667eea" opacity="0.1" /> <path d="M50 15 L50 45 M35 30 L50 45 L65 30" stroke="#667eea" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /> <rect x="35" y="45" width="30" height="25" fill="#667eea" rx="2" /> <rect x="42" y="55" width="5" height="15" fill="white" /> <rect x="53" y="55" width="5" height="15" fill="white" /> <path d="M30 70 L70 70 L75 85 L25 85 Z" fill="#764ba2" /> <circle cx="50" cy="35" r="4" fill="#ffd700" /> <text x="50" y="95" font-family="Arial" font-size="8" fill="#667eea" text-anchor="middle" font-weight="bold">
+      RIYADLUSSALAM
+     </text>
+    </svg>
+    <h1 id="school-name">Pendaftaran Pesantren Riyadlussalam</h1>
+    <p id="school-tagline">Membentuk Generasi Muda yang Berakhlak Mulia</p>
+   </header>
+   <nav><a onclick="scrollToSection('tentang')">Tentang Kami</a> <a onclick="scrollToSection('program')">Program</a> <a onclick="scrollToSection('pendaftaran')">Pendaftaran</a>
+   </nav>
+   <div class="main-content">
+    <section id="tentang">
+     <h2 id="about-title">📖 Tentang Pesantren</h2>
+     <p>Pesantren Riyadlussalam adalah lembaga pendidikan Islam yang berfokus pada pembentukan karakter islami dan penguasaan ilmu agama. Kami berkomitmen untuk mencetak generasi yang hafal Al-Quran, memahami ajaran Islam, dan memiliki akhlak yang mulia.</p>
+    </section>
+    <section id="program">
+     <h2 id="programs-title">🎓 Program Pendidikan</h2>
+     <ul>
+      <li><strong>Program Kitab Kuning:</strong> Mempelajari kitab-kitab klasik Islam</li>
+      <li><strong>Program Umum:</strong> Pendidikan formal setara dengan sekolah umum</li>
+      <li><strong>Program Bahasa:</strong> Menguasai bahasa Arab</li>
+     </ul>
+    </section>
+    <section id="pendaftaran">
+     <h2 id="form-title">📝 Formulir Pendaftaran</h2>
+     <form id="registration-form"><label for="nama_lengkap">Nama Lengkap *</label> <input type="text" id="nama_lengkap" name="nama_lengkap" required> <label for="tanggal_lahir">Tanggal Lahir *</label> <input type="date" id="tanggal_lahir" name="tanggal_lahir" required> <label for="jenis_kelamin">Jenis Kelamin *</label> <select id="jenis_kelamin" name="jenis_kelamin" required> <option value="">Pilih Jenis Kelamin</option> <option value="Laki-laki">Laki-laki</option> <option value="Perempuan">Perempuan</option> </select> <label for="alamat">Alamat Lengkap *</label> <textarea id="alamat" name="alamat" required></textarea> <label for="nama_ayah">Nama Ayah *</label> <input type="text" id="nama_ayah" name="nama_ayah" required> <label for="nama_ibu">Nama Ibu *</label> <input type="text" id="nama_ibu" name="nama_ibu" required> <label for="nomor_telepon">Nomor Telepon/WhatsApp *</label> <input type="tel" id="nomor_telepon" name="nomor_telepon" required> <label for="email">Email</label> <input type="email" id="email" name="email"> <label for="program">Program yang Diminati *</label> <select id="program" name="program" required> <option value="">Pilih Program</option> <option value="Tahfidz">Program Tahfidz</option> <option value="Kitab Kuning">Program Kitab Kuning</option> <option value="Umum">Program Umum</option> <option value="Bahasa">Program Bahasa</option> </select> <label for="alasan">Alasan Mendaftar</label> <textarea id="alasan" name="alasan" placeholder="Ceritakan motivasi Anda mendaftar di pesantren kami..."></textarea> <button type="submit" id="submit-button"> <span id="button-text">Kirim Pendaftaran</span> </button>
+     </form>
+     <div class="success-message" id="success-message">
+      ✅ Pendaftaran berhasil dikirim! Terima kasih telah mendaftar.
+     </div>
+     <div class="error-message" id="error-message">
+      ❌ Terjadi kesalahan. Silakan coba lagi.
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      school_name: "Pendaftaran Pesantren Riyadlussalam",
+      school_tagline: "Membentuk Generasi Qurani yang Berakhlak Mulia",
+      about_title: "📖 Tentang Pesantren",
+      programs_title: "🎓 Program Pendidikan",
+      form_title: "📝 Formulir Pendaftaran",
+      submit_button_text: "Kirim Pendaftaran",
+      background_color: "#667eea",
+      surface_color: "#ffffff",
+      text_color: "#2c3e50",
+      primary_action_color: "#667eea",
+      secondary_action_color: "#764ba2",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    const dataHandler = {
+      onDataChanged(data) {
+        // This is a write-only form, no need to display data
+      }
+    };
+
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    async function handleFormSubmit(event) {
+      event.preventDefault();
+      
+      const submitButton = document.getElementById('submit-button');
+      const buttonText = document.getElementById('button-text');
+      const successMessage = document.getElementById('success-message');
+      const errorMessage = document.getElementById('error-message');
+      const form = document.getElementById('registration-form');
+      
+      // Hide previous messages
+      successMessage.style.display = 'none';
+      errorMessage.style.display = 'none';
+      
+      // Show loading state
+      submitButton.disabled = true;
+      buttonText.innerHTML = 'Mengirim... <span class="loading-spinner"></span>';
+      
+      // Collect form data
+      const formData = {
+        nama_lengkap: document.getElementById('nama_lengkap').value,
+        tanggal_lahir: document.getElementById('tanggal_lahir').value,
+        jenis_kelamin: document.getElementById('jenis_kelamin').value,
+        alamat: document.getElementById('alamat').value,
+        nama_ayah: document.getElementById('nama_ayah').value,
+        nama_ibu: document.getElementById('nama_ibu').value,
+        nomor_telepon: document.getElementById('nomor_telepon').value,
+        email: document.getElementById('email').value,
+        program: document.getElementById('program').value,
+        alasan: document.getElementById('alasan').value,
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save to Data SDK
+      const result = await window.dataSdk.create(formData);
+      
+      // Reset button state
+      submitButton.disabled = false;
+      buttonText.textContent = window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text;
+      
+      if (result.isOk) {
+        // Show success message
+        successMessage.style.display = 'block';
+        form.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      } else {
+        // Show error message
+        errorMessage.textContent = `❌ ${result.error.message || 'Terjadi kesalahan. Silakan coba lagi.'}`;
+        errorMessage.style.display = 'block';
+        
+        // Hide error message after 5 seconds
+        setTimeout(() => {
+          errorMessage.style.display = 'none';
+        }, 5000);
+      }
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      // Update text content
+      document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+      document.getElementById('school-tagline').textContent = config.school_tagline || defaultConfig.school_tagline;
+      document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+      document.getElementById('programs-title').textContent = config.programs_title || defaultConfig.programs_title;
+      document.getElementById('form-title').textContent = config.form_title || defaultConfig.form_title;
+      document.getElementById('button-text').textContent = config.submit_button_text || defaultConfig.submit_button_text;
+      
+      // Update colors
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      
+      document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${backgroundColor} 100%)`;
+      document.querySelector('.app-container').style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${backgroundColor} 100%)`;
+      
+      document.querySelectorAll('section').forEach(section => {
+        section.style.background = surfaceColor;
+      });
+      
+      document.querySelectorAll('section p, section ul').forEach(el => {
+        el.style.color = textColor;
+      });
+      
+      document.querySelectorAll('label').forEach(label => {
+        label.style.color = textColor;
+      });
+      
+      document.querySelectorAll('section h2').forEach(h2 => {
+        h2.style.color = primaryActionColor;
+      });
+      
+      document.querySelector('header h1').style.color = primaryActionColor;
+      
+      // Update logo colors
+      const logoSvg = document.getElementById('logo-svg');
+      if (logoSvg) {
+        logoSvg.querySelectorAll('circle')[0].setAttribute('fill', primaryActionColor);
+        logoSvg.querySelectorAll('path')[0].setAttribute('stroke', primaryActionColor);
+        logoSvg.querySelectorAll('rect')[0].setAttribute('fill', primaryActionColor);
+        logoSvg.querySelectorAll('text')[0].setAttribute('fill', primaryActionColor);
+      }
+      
+      document.querySelector('button').style.background = `linear-gradient(135deg, ${primaryActionColor} 0%, ${primaryActionColor} 100%)`;
+      
+      // Update fonts
+      document.querySelector('header h1').style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.querySelector('header p').style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.querySelectorAll('section h2').forEach(h2 => {
+        h2.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+      document.querySelectorAll('section p, section ul').forEach(el => {
+        el.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      });
+      
+      // Update font sizes
+      document.querySelector('header h1').style.fontSize = `${baseSize * 2.5}px`;
+      document.querySelector('header p').style.fontSize = `${baseSize * 1.1}px`;
+      document.querySelectorAll('section h2').forEach(h2 => {
+        h2.style.fontSize = `${baseSize * 1.8}px`;
+      });
+      document.querySelectorAll('section p, section ul').forEach(el => {
+        el.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('label').forEach(label => {
+        label.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll('input, select, textarea').forEach(input => {
+        input.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelector('button').style.fontSize = `${baseSize * 1.1}px`;
+    }
+
+    async function initApp() {
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize Data SDK");
+        }
+      }
+      
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig: defaultConfig,
+          onConfigChange: onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  window.elementSdk.config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  window.elementSdk.config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  window.elementSdk.config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  window.elementSdk.config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                window.elementSdk.config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                window.elementSdk.config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["school_name", config.school_name || defaultConfig.school_name],
+            ["school_tagline", config.school_tagline || defaultConfig.school_tagline],
+            ["about_title", config.about_title || defaultConfig.about_title],
+            ["programs_title", config.programs_title || defaultConfig.programs_title],
+            ["form_title", config.form_title || defaultConfig.form_title],
+            ["submit_button_text", config.submit_button_text || defaultConfig.submit_button_text]
+          ])
+        });
+      }
+      
+      // Attach form submission handler
+      document.getElementById('registration-form').addEventListener('submit', handleFormSubmit);
+    }
+
+    // Initialize app when page loads
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a46a69d91893e2c',t:'MTc2NDEzMTQzMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
